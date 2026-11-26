@@ -21,7 +21,7 @@
     return on;
   })();
 
-  /* Rain on the window (at Christmas, some of it falls as snow) */
+  /* Rain on the window. At Christmas it snows instead (never both). */
   const canvas = document.querySelector('[data-rain]');
   if (canvas && !reduce) {
     const ctx = canvas.getContext('2d');
@@ -31,11 +31,13 @@
       w = innerWidth; h = innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round((w * h) / 9000);
-      drops = Array.from({ length: n }, () => (xmas && Math.random() < .3
-        ? { snow: true, x: Math.random() * w, y: Math.random() * h, l: 1.2 + Math.random() * 1.8, v: .5 + Math.random() * 1.1,
-            a: .45 + Math.random() * .45, p: Math.random() * 6.3 }
-        : { x: Math.random() * w, y: Math.random() * h, l: 8 + Math.random() * 14, v: 6 + Math.random() * 8, a: .15 + Math.random() * .35 }));
+      const n = Math.round((w * h) / (xmas ? 7000 : 9000));
+      drops = Array.from({ length: n }, () => {
+        if (!xmas) return { x: Math.random() * w, y: Math.random() * h, l: 8 + Math.random() * 14, v: 6 + Math.random() * 8, a: .15 + Math.random() * .35 };
+        const r = .8 + Math.random() * 2.4;   // bigger flakes are nearer: they fall faster and sway wider
+        return { snow: true, x: Math.random() * w, y: Math.random() * h, l: r, v: .25 + r * .32, a: .4 + Math.random() * .55,
+          p: Math.random() * 6.3, s: .2 + r * .15 };
+      });
     };
     const tick = () => {
       ctx.clearRect(0, 0, w, h);
@@ -44,8 +46,9 @@
         if (d.snow) {   // a flake: slow, drifting side to side
           ctx.fillStyle = `rgba(240, 246, 255, ${d.a})`;
           ctx.beginPath(); ctx.arc(d.x, d.y, d.l, 0, 6.283); ctx.fill();
-          d.p += .02; d.y += d.v; d.x += Math.sin(d.p) * .45 - .15;
+          d.p += .015 + d.l * .004; d.y += d.v; d.x += Math.sin(d.p) * d.s - .12;
           if (d.y > h + 4) { d.y = -4; d.x = Math.random() * (w + 60); }
+          if (d.x < -6) d.x = w + 6;
           continue;
         }
         ctx.strokeStyle = `rgba(174, 194, 224, ${d.a})`;
@@ -160,7 +163,9 @@
     try { data = JSON.parse(document.querySelector('[data-barista-lines]').textContent) || {}; } catch { /* keep the line in the HTML */ }
     const vnHour = new Date(Date.now() + 7 * 3600e3).getUTCHours();
     const period = vnHour >= 8 && vnHour < 11 ? 'morning' : vnHour >= 11 && vnHour < 17 ? 'afternoon' : vnHour >= 17 && vnHour < 20 ? 'evening' : 'closed';
-    const anytime = data.anytime || [], timely = data[period] || [];
+    // while it snows, the barista doesn't talk about rain, umbrellas or puddles
+    const dry = list => (xmas ? list.filter(l => !/\b(rain|umbrella|puddle)/i.test(l)) : list);
+    const anytime = dry(data.anytime || []), timely = dry(data[period] || []);
     const festive = xmas ? data.christmas || [] : [];   // Christmas lines, in season only
     const all = [...anytime, ...timely, ...festive];
     const RECENT = 'cafe.barista.recent';

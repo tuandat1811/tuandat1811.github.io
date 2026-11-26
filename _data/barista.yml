@@ -59,11 +59,12 @@ evening:
   - "Ah, the after-work crowd. Shoes off, figuratively. Please keep them on literally."
   - "Dusk always makes people a little nostalgic. Good time to read something old."
 
-# Only between the Christmas dates in _config.yml — and then often.
+# Only between the Christmas dates in _config.yml — and then often. It snows then instead of
+# raining, so lines above that mention rain, umbrellas or puddles are skipped during the season.
 christmas:
   - "Merry Christmas! The lights by the door blink out of rhythm. I've decided that's on purpose."
   - "There's cinnamon in the egg coffee this week. Don't tell the regulars — they think I invented it."
-  - "Rain on Christmas again. I keep ordering snow; the sky keeps sending the cheap stuff."
+  - "Snow at last. Stamp your boots by the door — the floor's seen enough this week."
   - "Yes, the hat stays on. The tips have gone up thirty percent."
   - "Grab a seat by the wreath. It's plastic, but it's trying its best, like all of us."
   - "The record player only knows one carol, and it skips. Very festive, in its own way."

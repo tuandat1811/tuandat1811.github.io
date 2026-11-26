@@ -26,7 +26,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
 
-# Christmas touches (fairy lights, wreath, snow in the rain, festive barista lines…) between these
+# Christmas touches (fairy lights, wreath, snow instead of rain, festive barista lines…) between these
 # dates, Vietnam time, MM-DD. The range may wrap over New Year. Preview any day with ?xmas=1 (?xmas=0 hides).
 christmas:
   from: "11-25"

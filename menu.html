@@ -12,6 +12,7 @@ permalink: /menu/
 
   <div class="chalkboard">
     <section class="chalk-section">
+      <p class="chalk-special xmas-only"><span aria-hidden="true">❄</span> Seasonal special: cinnamon egg coffee <small>(cà phê trứng quế)</small> <span aria-hidden="true">❄</span></p>
       {% if site.posts.size > 0 %}
       <ul class="chalk-list" data-paginate="10">
         {% for post in site.posts %}
@@ -23,6 +24,6 @@ permalink: /menu/
       {% endif %}
     </section>
     <nav class="chalk-pages" data-chalk-pages aria-label="Menu pages" hidden></nav>
-    <p class="chalk-footnote">~ more stories brewing — ask the barista ~</p>
+    <p class="chalk-footnote"><span class="xmas-off">~ more stories brewing — ask the barista ~</span><span class="xmas-only">~ more stories brewing — and a merry Christmas from the barista ~</span></p>
   </div>
 </section>

@@ -26,6 +26,12 @@ exclude:
   - Gemfile
   - Gemfile.lock
 
+# Christmas touches (fairy lights, wreath, snow in the rain, festive barista lines…) between these
+# dates, Vietnam time, MM-DD. The range may wrap over New Year. Preview any day with ?xmas=1 (?xmas=0 hides).
+christmas:
+  from: "11-25"
+  to: "01-01"
+
 # Content-Security-Policy for every page: only scripts from this site run, so HTML pasted into a
 # story can't execute anything. The back room sets a stricter one in its own front matter.
 csp: "script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"

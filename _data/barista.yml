@@ -59,6 +59,21 @@ evening:
   - "Ah, the after-work crowd. Shoes off, figuratively. Please keep them on literally."
   - "Dusk always makes people a little nostalgic. Good time to read something old."
 
+# Only between the Christmas dates in _config.yml — and then often.
+christmas:
+  - "Merry Christmas! The lights by the door blink out of rhythm. I've decided that's on purpose."
+  - "There's cinnamon in the egg coffee this week. Don't tell the regulars — they think I invented it."
+  - "Rain on Christmas again. I keep ordering snow; the sky keeps sending the cheap stuff."
+  - "Yes, the hat stays on. The tips have gone up thirty percent."
+  - "Grab a seat by the wreath. It's plastic, but it's trying its best, like all of us."
+  - "The record player only knows one carol, and it skips. Very festive, in its own way."
+  - "Late December. The year's almost poured out — might as well enjoy the last drops."
+  - "A cup of something warm and a story to read. That's the whole Christmas menu, and it's enough."
+  - "Merry Christmas. If nobody said it to you yet today, there — now somebody has."
+  - "Mind the tinsel on the counter. It sheds worse than the cat we don't have."
+  - "The little tree by the clock is mine. I water it with leftover phin, it seems to like it."
+  - "Christmas Eve or not, the kettle doesn't take holidays. Neither do stories."
+
 closed:
   - "We're technically closed… but the lights were still on, and so are you. Come in."
   - "Couldn't sleep either? Grab a seat. I'll put the kettle back on."

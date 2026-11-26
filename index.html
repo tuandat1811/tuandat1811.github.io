@@ -10,7 +10,7 @@ body_class: home
   </div>
   <div class="wrap scene__counter">
     <div class="barista">
-      <img class="barista__portrait" src="{{ '/assets/img/avatar.jpg' | relative_url }}?v=3" alt="Dat, the barista" width="120" height="120">
+      <span class="barista__photo"><img class="barista__portrait" src="{{ '/assets/img/avatar.jpg' | relative_url }}?v=3" alt="Dat, the barista" width="120" height="120"></span>
       <div class="dialogue" role="group" aria-labelledby="welcome">
         <span class="dialogue__name" id="welcome">Dat · Barista</span>
         <p data-typewriter>Ah, welcome in. Rain's been falling all night again… Grab a stool by the window. I'll brew you something — and maybe a story to go with it.</p>
@@ -20,6 +20,7 @@ body_class: home
     </div>
     <div class="counter-top" aria-hidden="true">
       <span class="cup cup--steam">☕</span>
+      <span class="xmas-tree xmas-only">🎄</span>
       <span class="clock" data-clock>--:--</span>
     </div>
   </div>

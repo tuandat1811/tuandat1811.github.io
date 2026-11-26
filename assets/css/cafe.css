@@ -499,3 +499,83 @@ body.br-noscroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .rp.is-playing .rp__vinyl { animation: none; }
 }
+
+/* ---------- Christmas (html.is-xmas, set by cafe.js between the dates in _config.yml) ---------- */
+.xmas-only { display: none; }
+.is-xmas .xmas-only { display: revert; }
+.is-xmas .xmas-off { display: none; }
+
+/* fairy lights strung under the awning: three bulb colours, each twinkling on its own beat */
+.xmas-lights {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); height: 26px; pointer-events: none;
+  background:
+    radial-gradient(ellipse 2.2px 2.6px at 18px 9.5px, #39352f 0 90%, transparent 100%) 0 0 / 36px 26px repeat-x,
+    radial-gradient(ellipse 18px 8px at 18px 0, transparent calc(100% - 2.4px), #23301f calc(100% - 2.4px) 100%, transparent 100%) 0 0 / 36px 26px repeat-x;
+}
+.xmas-lights i {
+  --c: #ffc46b; --g: rgba(255, 196, 107, .55);
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 3.6px 5.2px at 18px 15px, #fff8 0 25%, var(--c) 35% 92%, transparent 100%) var(--x, 0) 0 / 108px 26px repeat-x,
+    radial-gradient(circle 12px at 18px 15px, var(--g), transparent 100%) var(--x, 0) 0 / 108px 26px repeat-x;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+.xmas-lights i:nth-child(2) { --x: 36px; --c: #ff5d55; --g: rgba(255, 93, 85, .5); animation-duration: 3.3s; animation-delay: -1s; }
+.xmas-lights i:nth-child(3) { --x: 72px; --c: #7be08f; --g: rgba(123, 224, 143, .45); animation-duration: 2.1s; animation-delay: -.4s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* the window: a wreath on a ribbon, frost in the corners, snow on the sill */
+.is-xmas .window { isolation: isolate; }   /* keep these layers under the barista and the counter */
+.is-xmas .window::before {
+  content: ""; position: absolute; z-index: 3; left: 50%; top: -4px; transform: translateX(-50%);
+  width: clamp(64px, 10vw, 104px); aspect-ratio: 120 / 140; pointer-events: none;
+  background: url(../img/xmas/wreath.svg) center / contain no-repeat;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45));
+}
+.is-xmas .window::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(circle at 10px 13px, #eef3fb 9px, transparent 10px) 0 100% / 20px 13px repeat-x,
+    radial-gradient(140px 100px at 0 100%, rgba(232, 242, 255, .38), transparent 70%),
+    radial-gradient(140px 100px at 100% 100%, rgba(232, 242, 255, .38), transparent 70%),
+    radial-gradient(100px 70px at 0 0, rgba(232, 242, 255, .22), transparent 70%),
+    radial-gradient(100px 70px at 100% 0, rgba(232, 242, 255, .22), transparent 70%);
+}
+
+/* the barista in a Santa hat, a little tree by the clock */
+.barista__photo { position: relative; display: block; flex: none; line-height: 0; }
+.is-xmas .barista__photo::after {
+  content: ""; position: absolute; left: 44%; top: -36%; width: 66%; aspect-ratio: 100 / 84; pointer-events: none;
+  background: url(../img/xmas/santa-hat.svg) center / contain no-repeat;
+  transform: rotate(18deg); filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .4));
+}
+.xmas-tree { font-size: 26px; margin: 0 14px 0 auto; filter: drop-shadow(0 0 8px rgba(255, 210, 138, .6)); }
+
+/* order tickets hang from ornaments instead of pins */
+.is-xmas .ticket::before { width: 18px; height: 18px; margin-left: -9px; top: -7px; background: radial-gradient(circle at 35% 35%, #ffb0a6, #d8342c 60%, #7e1712); }
+.is-xmas .ticket:nth-child(3n+2)::before { background: radial-gradient(circle at 35% 35%, #c4f3cc, #2f8f4a 60%, #14502a); }
+.is-xmas .ticket:nth-child(3n)::before { background: radial-gradient(circle at 35% 35%, #fff2c2, #e0a93a 60%, #8a5a12); }
+.is-xmas .ticket::after {
+  content: ""; position: absolute; z-index: 3; top: -11px; left: 50%; width: 7px; height: 5px; margin-left: -3.5px;
+  border-radius: 2px 2px 1px 1px; background: linear-gradient(#f3d27a, #a77a22);
+}
+
+/* a sprig of holly tucked into the corner of every page of paper */
+.is-xmas .paper::after {
+  content: ""; position: absolute; top: -28px; left: -24px; width: 96px; aspect-ratio: 100 / 80; pointer-events: none;
+  background: url(../img/xmas/holly.svg) center / contain no-repeat;
+  transform: rotate(-14deg); filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .35));
+}
+
+/* the chalkboard's seasonal special */
+.chalk-special {
+  margin: 0 0 18px; padding: 6px 12px; text-align: center; font: 22px var(--mono); letter-spacing: .04em;
+  color: #ffd9a0; border: 2px dashed rgba(255, 217, 160, .45); border-radius: 6px;
+}
+.chalk-special small { font-size: inherit; color: #b8d4c5; }
+
+@media (max-width: 720px) {
+  .barista__photo { align-self: flex-start; }
+  .is-xmas .paper::after { width: 70px; top: -22px; left: -12px; }
+  .xmas-tree { font-size: 22px; }
+}

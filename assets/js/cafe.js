@@ -2,7 +2,26 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Rain on the window */
+  /* Christmas season: between christmas.from and christmas.to in _config.yml (MM-DD, Vietnam time;
+     the range may wrap over New Year). ?xmas=1 / ?xmas=0 forces it on / off to preview. */
+  const xmas = (() => {
+    const html = document.documentElement;
+    const force = new URLSearchParams(location.search).get('xmas');
+    let on = false;
+    if (force === '1' || force === '0') on = force === '1';
+    else {
+      const from = html.dataset.xmasFrom || '', to = html.dataset.xmasTo || '';
+      if (/^\d\d-\d\d$/.test(from) && /^\d\d-\d\d$/.test(to)) {
+        const vn = new Date(Date.now() + 7 * 3600e3);
+        const today = `${String(vn.getUTCMonth() + 1).padStart(2, '0')}-${String(vn.getUTCDate()).padStart(2, '0')}`;
+        on = from <= to ? today >= from && today <= to : today >= from || today <= to;
+      }
+    }
+    html.classList.toggle('is-xmas', on);
+    return on;
+  })();
+
+  /* Rain on the window (at Christmas, some of it falls as snow) */
   const canvas = document.querySelector('[data-rain]');
   if (canvas && !reduce) {
     const ctx = canvas.getContext('2d');
@@ -13,15 +32,22 @@
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const n = Math.round((w * h) / 9000);
-      drops = Array.from({ length: n }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        l: 8 + Math.random() * 14, v: 6 + Math.random() * 8, a: .15 + Math.random() * .35,
-      }));
+      drops = Array.from({ length: n }, () => (xmas && Math.random() < .3
+        ? { snow: true, x: Math.random() * w, y: Math.random() * h, l: 1.2 + Math.random() * 1.8, v: .5 + Math.random() * 1.1,
+            a: .45 + Math.random() * .45, p: Math.random() * 6.3 }
+        : { x: Math.random() * w, y: Math.random() * h, l: 8 + Math.random() * 14, v: 6 + Math.random() * 8, a: .15 + Math.random() * .35 }));
     };
     const tick = () => {
       ctx.clearRect(0, 0, w, h);
       ctx.lineWidth = 1.2;
       for (const d of drops) {
+        if (d.snow) {   // a flake: slow, drifting side to side
+          ctx.fillStyle = `rgba(240, 246, 255, ${d.a})`;
+          ctx.beginPath(); ctx.arc(d.x, d.y, d.l, 0, 6.283); ctx.fill();
+          d.p += .02; d.y += d.v; d.x += Math.sin(d.p) * .45 - .15;
+          if (d.y > h + 4) { d.y = -4; d.x = Math.random() * (w + 60); }
+          continue;
+        }
         ctx.strokeStyle = `rgba(174, 194, 224, ${d.a})`;
         ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - d.l * .18, d.y + d.l); ctx.stroke();
         d.y += d.v; d.x -= d.v * .18;
@@ -135,12 +161,14 @@
     const vnHour = new Date(Date.now() + 7 * 3600e3).getUTCHours();
     const period = vnHour >= 8 && vnHour < 11 ? 'morning' : vnHour >= 11 && vnHour < 17 ? 'afternoon' : vnHour >= 17 && vnHour < 20 ? 'evening' : 'closed';
     const anytime = data.anytime || [], timely = data[period] || [];
-    const all = [...anytime, ...timely];
+    const festive = xmas ? data.christmas || [] : [];   // Christmas lines, in season only
+    const all = [...anytime, ...timely, ...festive];
     const RECENT = 'cafe.barista.recent';
     const recent = (() => { try { return JSON.parse(localStorage.getItem(RECENT)) || []; } catch { return []; } })();
     const pick = () => {
       const fresh = list => list.filter(l => !recent.includes(l));
-      const pool = timely.length && Math.random() < 0.4 ? fresh(timely) : [];
+      const pool = festive.length && Math.random() < 0.45 ? fresh(festive)
+        : timely.length && Math.random() < 0.4 ? fresh(timely) : [];
       const from = pool.length ? pool : fresh(all).length ? fresh(all) : all;
       const line = from[Math.floor(Math.random() * from.length)];
       recent.push(line);

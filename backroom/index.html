@@ -102,4 +102,4 @@ csp: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' ht
 <script src="{{ '/assets/vendor/toastui-editor-all-3.2.2.min.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/vendor/marked-12.0.2.min.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/vendor/purify-3.1.6.min.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/js/backroom.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/backroom.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

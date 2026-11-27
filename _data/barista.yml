@@ -94,18 +94,18 @@ newyear:
 # Only on the Tết dates in _config.yml — and then often. Petals fall instead of rain, so lines
 # above that mention rain, umbrellas or puddles are skipped then too.
 tet:
-  - "Chúc mừng năm mới! Come in, come in — first-foot of the year. No pressure, but bring luck."
-  - "There's bánh chưng in the back. My mother made too much again. She always does. Have some."
-  - "The mai on the counter opened this morning, right on time. A good sign, the old folks say."
-  - "Lotus tea and a little dish of mứt gừng. That's the Tết menu. Stories come free, as always."
+  - "Happy Lunar New Year! Come in, come in — you're my first guest of the year. No pressure, but do bring luck."
+  - "There are sticky rice cakes in the back. My mother made too many again. She always does. Have some."
+  - "The apricot blossoms on the counter opened this morning, right on time. A good sign, the old folks say."
+  - "Lotus tea and a little dish of candied ginger. That's the whole Tết menu. Stories come free, as always."
   - "Everyone's gone home to their hometowns. The city's quiet. Best time of year to read, honestly."
-  - "No sad stories on the first day of Tết — house rule. Well… maybe one. A gentle one."
-  - "Watched the Giao thừa fireworks from the doorway. The whole street came out. Nobody was in a hurry."
+  - "No sad stories on the first day of the year — house rule. Well… maybe one. A gentle one."
+  - "Watched the New Year's Eve fireworks from the doorway. The whole street came out. Nobody was in a hurry."
   - "Careful with the red envelope on the counter. It's for the first kid who reads a whole story."
-  - "An khang thịnh vượng! Sit anywhere you like. Today every seat is the lucky one."
-  - "The kettle's been going since the 28th. It's earned a few days off. Unfortunately, so have I."
-  - "Hoa đào or hoa mai? North or south? Don't start that argument in here, I've heard it all week."
-  - "Mùng một for your father's side, mùng hai for your mother's, mùng ba for your teachers. Mùng bốn's for a good story."
+  - "Peace, health and good fortune to you! Sit anywhere you like. Today every seat is the lucky one."
+  - "The kettle's been going since before the holiday. It's earned a few days off. Unfortunately, so have I."
+  - "Peach blossoms or apricot blossoms? North or south? Don't start that argument in here, I've heard it all week."
+  - "Day one for your father's side, day two for your mother's, day three for your teachers. Day four's for a good story."
 
 closed:
   - "We're technically closed… but the lights were still on, and so are you. Come in."

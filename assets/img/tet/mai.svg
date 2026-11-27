@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90">
+<defs>
+<g id="f"><g fill="#ffd23f" stroke="#e0a100" stroke-width=".6">
+<ellipse cx="0" cy="-5" rx="3.4" ry="5"/><ellipse cx="0" cy="-5" rx="3.4" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-5" rx="3.4" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-5" rx="3.4" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-5" rx="3.4" ry="5" transform="rotate(288)"/>
+</g><circle r="2" fill="#c0601c"/><g stroke="#c0601c" stroke-width=".7"><path d="M0 0 L2.6 -3.4 M0 0 L-3 -2.8 M0 0 L3.4 1.4 M0 0 L-1.6 3.6"/></g></g>
+<g id="b"><ellipse rx="2.4" ry="3.2" fill="#9cc94a"/><ellipse rx="1.5" ry="2.4" cy=".4" fill="#ffd23f"/></g>
+</defs>
+<path d="M2 86 C 26 70, 40 56, 58 46 C 74 37, 92 34, 116 20" fill="none" stroke="#5a3520" stroke-width="5" stroke-linecap="round"/>
+<path d="M40 58 C 46 44, 48 32, 56 22" fill="none" stroke="#5a3520" stroke-width="3" stroke-linecap="round"/>
+<path d="M78 38 C 84 46, 92 52, 104 54" fill="none" stroke="#5a3520" stroke-width="2.6" stroke-linecap="round"/>
+<g fill="#7fb43a"><ellipse cx="66" cy="38" rx="2" ry="4.5" transform="rotate(40 66 38)"/><ellipse cx="96" cy="26" rx="2" ry="4.5" transform="rotate(-30 96 26)"/><ellipse cx="30" cy="70" rx="2" ry="4.5" transform="rotate(60 30 70)"/></g>
+<use href="#f" x="56" y="22"/><use href="#f" x="46" y="36"/><use href="#f" x="22" y="74"/><use href="#f" x="62" y="44"/><use href="#f" x="84" y="34"/>
+<use href="#f" x="104" y="54"/><use href="#f" x="112" y="20"/><use href="#f" x="92" y="49"/><use href="#f" x="38" y="60"/>
+<use href="#b" x="50" y="28"/><use href="#b" x="74" y="38"/><use href="#b" x="100" y="26"/><use href="#b" x="14" y="80"/><use href="#b" x="96" y="56"/>
+</svg>

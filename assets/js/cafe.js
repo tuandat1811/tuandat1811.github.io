@@ -15,8 +15,20 @@
     const today = `${String(vnNow.getUTCMonth() + 1).padStart(2, '0')}-${String(vnNow.getUTCDate()).padStart(2, '0')}`;
     return from <= to ? today >= from && today <= to : today >= from || today <= to;
   };
-  const ny = season('newyear', html.dataset.nyFrom, html.dataset.nyTo) && params.get('xmas') !== '1';
-  const xmas = !ny && season('xmas', html.dataset.xmasFrom, html.dataset.xmasTo);
+  // Tết: full YYYY-MM-DD ranges, since the lunar holiday moves every year
+  const tetDays = (() => {
+    const force = params.get('tet');
+    if (force === '1' || force === '0') return force === '1';
+    let ranges = [];
+    try { ranges = JSON.parse(html.dataset.tet || '[]'); } catch { /* no Tết dates */ }
+    const today = vnNow.toISOString().slice(0, 10);
+    return Array.isArray(ranges) && ranges.some(r => r && today >= String(r.from) && today <= String(r.to));
+  })();
+  const forced = ['tet', 'newyear', 'xmas'].find(p => params.get(p) === '1');   // previewing one: it wins
+  const tet = forced ? forced === 'tet' : tetDays;
+  const ny = forced ? forced === 'newyear' : !tet && season('newyear', html.dataset.nyFrom, html.dataset.nyTo);
+  const xmas = forced ? forced === 'xmas' : !tet && !ny && season('xmas', html.dataset.xmasFrom, html.dataset.xmasTo);
+  html.classList.toggle('is-tet', tet);
   html.classList.toggle('is-ny', ny);
   html.classList.toggle('is-xmas', xmas);
 
@@ -27,11 +39,13 @@
     yearSign.replaceChildren(...String(year).split('').map(d => { const s = document.createElement('span'); s.textContent = d; return s; }));
   }
 
-  /* Fireworks over the city, New Year only: a rocket climbs, bursts into sparks that slow, fall and fade. */
+  /* Fireworks over the city, New Year and Tết (Giao thừa) only: a rocket climbs, bursts into sparks
+     that slow, fall and fade. Tết fireworks are red and gold. */
   const sky = document.querySelector('[data-fireworks]');
-  if (sky && ny && !reduce) {
+  if (sky && (ny || tet) && !reduce) {
     const ctx = sky.getContext('2d');
-    const COLORS = ['#ffd27a', '#ff7a8a', '#8fe3ff', '#b9ff9c', '#ffffff', '#ffb35c', '#d7a6ff'];
+    const COLORS = tet ? ['#ffd27a', '#ff4b3e', '#ffb35c', '#fff1c4', '#ff7a5c']
+      : ['#ffd27a', '#ff7a8a', '#8fe3ff', '#b9ff9c', '#ffffff', '#ffb35c', '#d7a6ff'];
     let w = 0, h = 0, rockets = [], sparks = [], next = 0;
     const resize = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -88,9 +102,11 @@
       w = innerWidth; h = innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round((w * h) / (ny ? 26000 : xmas ? 7000 : 9000));
+      const n = Math.round((w * h) / (tet ? 30000 : ny ? 26000 : xmas ? 7000 : 9000));
       const CONFETTI = ['#ffd27a', '#ff7a8a', '#8fe3ff', '#b9ff9c', '#f4f1ea', '#d7a6ff'];
       drops = Array.from({ length: n }, () => {
+        if (tet) return { petal: true, x: Math.random() * w, y: Math.random() * h, l: 3.5 + Math.random() * 3, v: .35 + Math.random() * .6,
+          c: Math.random() < .78 ? '#ffd23f' : '#ffb3c4', p: Math.random() * 6.3, s: .5 + Math.random() * .7, a: .55 + Math.random() * .4 };
         if (ny) return { confetti: true, x: Math.random() * w, y: Math.random() * h, l: 3 + Math.random() * 4, v: .5 + Math.random() * .9,
           c: CONFETTI[Math.floor(Math.random() * CONFETTI.length)], p: Math.random() * 6.3, r: Math.random() * 6.3, s: .4 + Math.random() * .6 };
         if (!xmas) return { x: Math.random() * w, y: Math.random() * h, l: 8 + Math.random() * 14, v: 6 + Math.random() * 8, a: .15 + Math.random() * .35 };
@@ -103,6 +119,16 @@
       ctx.clearRect(0, 0, w, h);
       ctx.lineWidth = 1.2;
       for (const d of drops) {
+        if (d.petal) {   // a hoa mai (now and then hoa đào) blossom: five petals, turning slowly as it drifts
+          d.p += .02; d.y += d.v; d.x += Math.sin(d.p) * d.s - .15;
+          ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.p); ctx.globalAlpha = d.a; ctx.fillStyle = d.c;
+          for (let k = 0; k < 5; k++) { ctx.rotate(1.2566); ctx.beginPath(); ctx.ellipse(0, -d.l * .55, d.l * .32, d.l * .5, 0, 0, 6.283); ctx.fill(); }
+          ctx.fillStyle = '#c0601c'; ctx.beginPath(); ctx.arc(0, 0, d.l * .2, 0, 6.283); ctx.fill();
+          ctx.restore();
+          if (d.y > h + 8) { d.y = -8; d.x = Math.random() * (w + 60); }
+          if (d.x < -8) d.x = w + 8;
+          continue;
+        }
         if (d.confetti) {   // a scrap of paper: tumbles (its width flips) and flutters as it falls
           d.p += .03; d.r += .06 * d.s; d.y += d.v; d.x += Math.sin(d.p) * d.s;
           ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.p * .7);
@@ -232,9 +258,9 @@
     const vnHour = new Date(Date.now() + 7 * 3600e3).getUTCHours();
     const period = vnHour >= 8 && vnHour < 11 ? 'morning' : vnHour >= 11 && vnHour < 17 ? 'afternoon' : vnHour >= 17 && vnHour < 20 ? 'evening' : 'closed';
     // while it snows (or the sky is clear for fireworks), the barista doesn't talk about rain, umbrellas or puddles
-    const dry = list => (xmas || ny ? list.filter(l => !/\b(rain|umbrella|puddle)/i.test(l)) : list);
+    const dry = list => (xmas || ny || tet ? list.filter(l => !/\b(rain|umbrella|puddle)/i.test(l)) : list);
     const anytime = dry(data.anytime || []), timely = dry(data[period] || []);
-    const festive = ny ? data.newyear || [] : xmas ? data.christmas || [] : [];   // seasonal lines, in season only
+    const festive = tet ? data.tet || [] : ny ? data.newyear || [] : xmas ? data.christmas || [] : [];   // seasonal lines, in season only
     const all = [...anytime, ...timely, ...festive];
     const RECENT = 'cafe.barista.recent';
     const recent = (() => { try { return JSON.parse(localStorage.getItem(RECENT)) || []; } catch { return []; } })();

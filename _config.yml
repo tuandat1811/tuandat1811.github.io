@@ -39,6 +39,14 @@ newyear:
   from: "01-01"
   to: "01-01"
 
+# Tết (Lunar New Year) touches (lanterns and hoa mai in the window, petals instead of rain,
+# fireworks for Giao thừa, Tết barista lines…) on Vietnam's official Tết holiday, Vietnam time.
+# Tết moves every year, so add each year's holiday here once it's announced (YYYY-MM-DD).
+# Takes over from every other season. Preview any day with ?tet=1 (?tet=0 hides).
+tet:
+  - from: "2027-02-04"   # 28 tháng Chạp Bính Ngọ → mùng 5 Đinh Mùi (Thông báo 11483/TB-BNV)
+    to: "2027-02-10"
+
 # Content-Security-Policy for every page: only scripts from this site run, so HTML pasted into a
 # story can't execute anything. The back room sets a stricter one in its own front matter.
 csp: "script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"

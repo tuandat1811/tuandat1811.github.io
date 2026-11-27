@@ -91,6 +91,22 @@ newyear:
   - "The honey-orange cold brew is today's special. It tastes like a good start."
   - "I counted down from ten and still missed midnight — the milk was boiling over. Classic."
 
+# Only on the Tết dates in _config.yml — and then often. Petals fall instead of rain, so lines
+# above that mention rain, umbrellas or puddles are skipped then too.
+tet:
+  - "Chúc mừng năm mới! Come in, come in — first-foot of the year. No pressure, but bring luck."
+  - "There's bánh chưng in the back. My mother made too much again. She always does. Have some."
+  - "The mai on the counter opened this morning, right on time. A good sign, the old folks say."
+  - "Lotus tea and a little dish of mứt gừng. That's the Tết menu. Stories come free, as always."
+  - "Everyone's gone home to their hometowns. The city's quiet. Best time of year to read, honestly."
+  - "No sad stories on the first day of Tết — house rule. Well… maybe one. A gentle one."
+  - "Watched the Giao thừa fireworks from the doorway. The whole street came out. Nobody was in a hurry."
+  - "Careful with the red envelope on the counter. It's for the first kid who reads a whole story."
+  - "An khang thịnh vượng! Sit anywhere you like. Today every seat is the lucky one."
+  - "The kettle's been going since the 28th. It's earned a few days off. Unfortunately, so have I."
+  - "Hoa đào or hoa mai? North or south? Don't start that argument in here, I've heard it all week."
+  - "Mùng một for your father's side, mùng hai for your mother's, mùng ba for your teachers. Mùng bốn's for a good story."
+
 closed:
   - "We're technically closed… but the lights were still on, and so are you. Come in."
   - "Couldn't sleep either? Grab a seat. I'll put the kettle back on."

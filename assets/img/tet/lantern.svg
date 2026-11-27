@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 150">
+<defs>
+<radialGradient id="r" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#ff7a52"/><stop offset=".55" stop-color="#d9261c"/><stop offset="1" stop-color="#7d0f0a"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb04a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M30 0 V34" stroke="#c9a24a" stroke-width="1.6"/>
+<circle cx="30" cy="72" r="34" fill="url(#glow)"/>
+<rect x="20" y="32" width="20" height="7" rx="2" fill="#e8b440" stroke="#8a5f10" stroke-width="1"/>
+<ellipse cx="30" cy="66" rx="25" ry="28" fill="url(#r)"/>
+<g fill="none" stroke="#f0c45a" stroke-width="1.1" opacity=".75">
+<path d="M30 38 V94"/><path d="M30 38 Q14 66 30 94"/><path d="M30 38 Q46 66 30 94"/><path d="M30 38 Q2 66 30 94"/><path d="M30 38 Q58 66 30 94"/>
+</g>
+<circle cx="30" cy="66" r="9" fill="#f0c45a" opacity=".9"/>
+<path d="M25.5 66 H34.5 M30 61.5 V70.5 M26.8 62.8 L33.2 69.2 M33.2 62.8 L26.8 69.2" stroke="#b0231a" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="20" y="92" width="20" height="7" rx="2" fill="#e8b440" stroke="#8a5f10" stroke-width="1"/>
+<circle cx="30" cy="103" r="3" fill="#e8b440"/>
+<g stroke="#d9261c" stroke-width="1.6" stroke-linecap="round"><path d="M30 105 V146"/><path d="M27 105 L25 144"/><path d="M33 105 L35 144"/><path d="M28.5 105 L28 147"/><path d="M31.5 105 L32 147"/></g>
+</svg>

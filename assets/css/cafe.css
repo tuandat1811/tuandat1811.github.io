@@ -501,9 +501,11 @@ body.br-noscroll { overflow: hidden; }
 }
 
 /* ---------- Christmas (html.is-xmas, set by cafe.js between the dates in _config.yml) ---------- */
-.xmas-only, .ny-only, .festive-only { display: none; }
-.is-xmas .xmas-only, .is-ny .ny-only, .is-xmas .festive-only, .is-ny .festive-only { display: revert; }
-.is-xmas .xmas-off, .is-ny .ny-off { display: none; }
+.xmas-only, .ny-only, .tet-only, .festive-only, .fireworks-only { display: none; }
+.is-xmas .xmas-only, .is-ny .ny-only, .is-tet .tet-only,
+.is-xmas .festive-only, .is-ny .festive-only, .is-tet .festive-only,
+.is-ny .fireworks-only, .is-tet .fireworks-only { display: revert; }
+.is-xmas .xmas-off, .is-ny .ny-off, .is-tet .tet-off { display: none; }
 
 /* fairy lights strung under the awning: three bulb colours, each twinkling on its own beat */
 .xmas-lights {
@@ -525,7 +527,7 @@ body.br-noscroll { overflow: hidden; }
 @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 /* the window: a wreath on a ribbon, frost in the corners, snow on the sill */
-.is-xmas .window, .is-ny .window { isolation: isolate; }   /* keep these layers under the barista and the counter */
+.is-xmas .window, .is-ny .window, .is-tet .window { isolation: isolate; }   /* keep these layers under the barista and the counter */
 .is-xmas .window::before {
   content: ""; position: absolute; z-index: 3; left: 50%; top: -4px; transform: translateX(-50%);
   width: clamp(64px, 10vw, 104px); aspect-ratio: 120 / 140; pointer-events: none;
@@ -636,4 +638,60 @@ body.br-noscroll { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ny-year span { animation: none; }
+}
+
+/* ---------- Tết (html.is-tet, set by cafe.js on the Tết dates in _config.yml) ---------- */
+/* the string of lights in red and gold */
+.is-tet .xmas-lights i { --c: #ff4b3e; --g: rgba(255, 75, 62, .55); }
+.is-tet .xmas-lights i:nth-child(2) { --c: #ffd23f; --g: rgba(255, 210, 63, .5); }
+.is-tet .xmas-lights i:nth-child(3) { --c: #ff8a3d; --g: rgba(255, 138, 61, .5); }
+
+/* the window: two red lanterns, a branch of hoa mai, and a red banner wishing a happy new year */
+.is-tet .window::before {
+  content: ""; position: absolute; z-index: 3; inset: 0 0 auto; height: 72%; pointer-events: none;
+  background:
+    url(../img/tet/lantern.svg) 9% 0 / auto 78% no-repeat,
+    url(../img/tet/lantern.svg) 91% 0 / auto 64% no-repeat;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .45));
+  transform-origin: 50% 0; animation: lantern 6s ease-in-out infinite;
+}
+@keyframes lantern { 0%, 100% { transform: rotate(-.6deg); } 50% { transform: rotate(.6deg); } }
+.is-tet .window::after {
+  content: ""; position: absolute; z-index: 2; left: -6px; bottom: 0; width: clamp(150px, 26vw, 280px); aspect-ratio: 120 / 90; pointer-events: none;
+  background: url(../img/tet/mai.svg) center / contain no-repeat;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .5));
+}
+.tet-banner {
+  position: absolute; z-index: 3; top: 0; left: 50%; transform: translateX(-50%); pointer-events: none;
+  padding: clamp(6px, 1vw, 10px) clamp(14px, 2.4vw, 26px) clamp(8px, 1.2vw, 12px);
+  font: 800 clamp(15px, 2.4vw, 26px) / 1.1 var(--display); letter-spacing: .02em; white-space: nowrap;
+  color: #ffe08a; text-shadow: 0 1px 0 #7d0f0a, 0 0 10px rgba(255, 210, 63, .35);
+  background: linear-gradient(#d9261c, #a5160f); border: 2px solid #f0c45a; border-top: 0; border-radius: 0 0 8px 8px;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, .45);
+}
+.is-tet .tet-banner { display: block; }
+
+/* a sprig of mai tucked behind the barista's photo */
+.is-tet .barista__photo::after {
+  content: ""; position: absolute; left: -30%; top: -30%; width: 80%; aspect-ratio: 120 / 90; pointer-events: none;
+  background: url(../img/tet/mai.svg) center / contain no-repeat;
+  transform: scaleY(-1) rotate(-6deg); filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .4));
+}
+
+/* order tickets pinned with red and gold */
+.is-tet .ticket::before { background: radial-gradient(circle at 35% 35%, #ffb0a6, #d9261c 60%, #7d0f0a); }
+.is-tet .ticket:nth-child(even)::before { background: radial-gradient(circle at 35% 35%, #fff4c9, #e3b03f 60%, #8a5f10); }
+
+/* a branch of mai across the corner of every page of paper */
+.is-tet .paper::after {
+  content: ""; position: absolute; top: -34px; left: -30px; width: 130px; aspect-ratio: 120 / 90; pointer-events: none;
+  background: url(../img/tet/mai.svg) center / contain no-repeat;
+  transform: scaleY(-1) rotate(8deg); filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .35));
+}
+
+@media (max-width: 720px) {
+  .is-tet .paper::after { width: 92px; top: -24px; left: -14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-tet .window::before { animation: none; }
 }

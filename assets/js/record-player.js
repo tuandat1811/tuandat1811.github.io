@@ -55,7 +55,7 @@
     if (frame) {
       ui.now.append(playing ? 'Now spinning: ' : 'Paused on ');
       const b = document.createElement('b'); b.textContent = title || 'your request'; ui.now.append(b);
-      ui.now.append(playing ? `. Good pick — this one sounds better with the ${document.documentElement.classList.contains('is-ny') ? 'fireworks' : document.documentElement.classList.contains('is-xmas') ? 'snow' : 'rain'}.` : '. Say the word and I’ll drop the needle again.');
+      ui.now.append(playing ? `. Good pick — this one sounds better with the ${document.documentElement.classList.contains('is-tet') ? 'smell of incense and bánh chưng' : document.documentElement.classList.contains('is-ny') ? 'fireworks' : document.documentElement.classList.contains('is-xmas') ? 'snow' : 'rain'}.` : '. Say the word and I’ll drop the needle again.');
     } else {
       const last = load();
       if (last && last.url) {

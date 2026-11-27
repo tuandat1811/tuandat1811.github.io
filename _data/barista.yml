@@ -75,6 +75,22 @@ christmas:
   - "The little tree by the clock is mine. I water it with leftover phin, it seems to like it."
   - "Christmas Eve or not, the kettle doesn't take holidays. Neither do stories."
 
+# Only between the New Year dates in _config.yml — and then often. The sky is clear for the
+# fireworks, so lines above that mention rain, umbrellas or puddles are skipped that day too.
+newyear:
+  - "Happy New Year! First customer of the year gets the good stool. That's you. Congratulations."
+  - "Fireworks over the city again. I watched from behind the counter — best seat in the house."
+  - "New year, same kettle. Some things don't need resolutions."
+  - "Mind the confetti on the floor. I'll sweep it up sometime around February."
+  - "The party hat was a gift. I'm told it's not optional today."
+  - "A fresh year, a fresh page. Want something warm while you decide what to write on it?"
+  - "Everyone's making resolutions. Mine is the same as last year: better coffee, longer stories."
+  - "Stayed up for the countdown? Sit. The first cup of the year is meant to be slow."
+  - "Last year's stories are still on the menu. Old friends keep well."
+  - "Happy New Year. Whatever last year was, you made it here. That deserves a cup."
+  - "The honey-orange cold brew is today's special. It tastes like a good start."
+  - "I counted down from ten and still missed midnight — the milk was boiling over. Classic."
+
 closed:
   - "We're technically closed… but the lights were still on, and so are you. Come in."
   - "Couldn't sleep either? Grab a seat. I'll put the kettle back on."

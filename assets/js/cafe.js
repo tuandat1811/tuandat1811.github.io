@@ -2,26 +2,83 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Christmas season: between christmas.from and christmas.to in _config.yml (MM-DD, Vietnam time;
-     the range may wrap over New Year). ?xmas=1 / ?xmas=0 forces it on / off to preview. */
-  const xmas = (() => {
-    const html = document.documentElement;
-    const force = new URLSearchParams(location.search).get('xmas');
-    let on = false;
-    if (force === '1' || force === '0') on = force === '1';
-    else {
-      const from = html.dataset.xmasFrom || '', to = html.dataset.xmasTo || '';
-      if (/^\d\d-\d\d$/.test(from) && /^\d\d-\d\d$/.test(to)) {
-        const vn = new Date(Date.now() + 7 * 3600e3);
-        const today = `${String(vn.getUTCMonth() + 1).padStart(2, '0')}-${String(vn.getUTCDate()).padStart(2, '0')}`;
-        on = from <= to ? today >= from && today <= to : today >= from || today <= to;
-      }
-    }
-    html.classList.toggle('is-xmas', on);
-    return on;
-  })();
+  /* Seasons: Christmas between christmas.from/to and New Year between newyear.from/to in _config.yml
+     (MM-DD, Vietnam time; a range may wrap over New Year). New Year wins on a day both cover.
+     ?xmas=1 / ?xmas=0 and ?newyear=1 / ?newyear=0 force one on / off to preview. */
+  const html = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  const vnNow = new Date(Date.now() + 7 * 3600e3);
+  const season = (param, from = '', to = '') => {
+    const force = params.get(param);
+    if (force === '1' || force === '0') return force === '1';
+    if (!/^\d\d-\d\d$/.test(from) || !/^\d\d-\d\d$/.test(to)) return false;
+    const today = `${String(vnNow.getUTCMonth() + 1).padStart(2, '0')}-${String(vnNow.getUTCDate()).padStart(2, '0')}`;
+    return from <= to ? today >= from && today <= to : today >= from || today <= to;
+  };
+  const ny = season('newyear', html.dataset.nyFrom, html.dataset.nyTo) && params.get('xmas') !== '1';
+  const xmas = !ny && season('xmas', html.dataset.xmasFrom, html.dataset.xmasTo);
+  html.classList.toggle('is-ny', ny);
+  html.classList.toggle('is-xmas', xmas);
 
-  /* Rain on the window. At Christmas it snows instead (never both). */
+  /* The new year, hung in the window one card per digit (previewed late in the year: next year's). */
+  const yearSign = document.querySelector('[data-ny-year]');
+  if (yearSign && ny) {
+    const year = vnNow.getUTCFullYear() + (vnNow.getUTCMonth() >= 6 ? 1 : 0);
+    yearSign.replaceChildren(...String(year).split('').map(d => { const s = document.createElement('span'); s.textContent = d; return s; }));
+  }
+
+  /* Fireworks over the city, New Year only: a rocket climbs, bursts into sparks that slow, fall and fade. */
+  const sky = document.querySelector('[data-fireworks]');
+  if (sky && ny && !reduce) {
+    const ctx = sky.getContext('2d');
+    const COLORS = ['#ffd27a', '#ff7a8a', '#8fe3ff', '#b9ff9c', '#ffffff', '#ffb35c', '#d7a6ff'];
+    let w = 0, h = 0, rockets = [], sparks = [], next = 0;
+    const resize = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = sky.clientWidth; h = sky.clientHeight;
+      sky.width = w * dpr; sky.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const launch = () => rockets.push({
+      x: w * (.12 + Math.random() * .76), y: h + 4, vy: -(h * .018 + Math.random() * h * .006),
+      top: h * (.12 + Math.random() * .3), c: COLORS[Math.floor(Math.random() * COLORS.length)],
+    });
+    const burst = r => {
+      const n = 46 + Math.floor(Math.random() * 30), speed = 1.8 + Math.random() * 1.8;
+      const second = Math.random() < .35 ? COLORS[Math.floor(Math.random() * COLORS.length)] : r.c;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * 6.283 + Math.random() * .1, v = speed * (.6 + Math.random() * .5);
+        sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, fade: .009 + Math.random() * .008, c: i % 2 ? second : r.c });
+      }
+    };
+    const tick = t => {
+      ctx.globalCompositeOperation = 'destination-out';   // fade the last frame: leaves short trails
+      ctx.fillStyle = 'rgba(0, 0, 0, .22)'; ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      if (t > next) { launch(); next = t + 700 + Math.random() * 1500; }
+      rockets = rockets.filter(r => {
+        r.y += r.vy; r.vy *= .985;
+        ctx.fillStyle = '#fff3d6'; ctx.fillRect(r.x - 1, r.y, 2, 5);
+        if (r.y > r.top && r.vy < -1) return true;
+        burst(r); return false;
+      });
+      sparks = sparks.filter(s => {
+        s.x += s.vx; s.y += s.vy; s.vx *= .975; s.vy = s.vy * .975 + .035; s.life -= s.fade;
+        if (s.life <= 0) return false;
+        ctx.globalAlpha = s.life; ctx.fillStyle = s.c;
+        ctx.beginPath(); ctx.arc(s.x, s.y, 1.3 + s.life, 0, 6.283); ctx.fill();
+        return true;
+      });
+      ctx.globalAlpha = 1;
+      if (!document.hidden) requestAnimationFrame(tick);
+    };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(tick); });
+    addEventListener('resize', resize);
+    resize(); requestAnimationFrame(tick);
+  }
+
+  /* Rain on the window. At Christmas it snows instead; on New Year's Day the sky is clear and
+     confetti drifts down instead (never two at once). */
   const canvas = document.querySelector('[data-rain]');
   if (canvas && !reduce) {
     const ctx = canvas.getContext('2d');
@@ -31,8 +88,11 @@
       w = innerWidth; h = innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round((w * h) / (xmas ? 7000 : 9000));
+      const n = Math.round((w * h) / (ny ? 26000 : xmas ? 7000 : 9000));
+      const CONFETTI = ['#ffd27a', '#ff7a8a', '#8fe3ff', '#b9ff9c', '#f4f1ea', '#d7a6ff'];
       drops = Array.from({ length: n }, () => {
+        if (ny) return { confetti: true, x: Math.random() * w, y: Math.random() * h, l: 3 + Math.random() * 4, v: .5 + Math.random() * .9,
+          c: CONFETTI[Math.floor(Math.random() * CONFETTI.length)], p: Math.random() * 6.3, r: Math.random() * 6.3, s: .4 + Math.random() * .6 };
         if (!xmas) return { x: Math.random() * w, y: Math.random() * h, l: 8 + Math.random() * 14, v: 6 + Math.random() * 8, a: .15 + Math.random() * .35 };
         const r = .8 + Math.random() * 2.4;   // bigger flakes are nearer: they fall faster and sway wider
         return { snow: true, x: Math.random() * w, y: Math.random() * h, l: r, v: .25 + r * .32, a: .4 + Math.random() * .55,
@@ -43,6 +103,14 @@
       ctx.clearRect(0, 0, w, h);
       ctx.lineWidth = 1.2;
       for (const d of drops) {
+        if (d.confetti) {   // a scrap of paper: tumbles (its width flips) and flutters as it falls
+          d.p += .03; d.r += .06 * d.s; d.y += d.v; d.x += Math.sin(d.p) * d.s;
+          ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.p * .7);
+          ctx.fillStyle = d.c; ctx.fillRect(-d.l / 2 * Math.cos(d.r), -d.l * .3, d.l * Math.cos(d.r), d.l * .6);
+          ctx.restore();
+          if (d.y > h + 6) { d.y = -6; d.x = Math.random() * w; }
+          continue;
+        }
         if (d.snow) {   // a flake: slow, drifting side to side
           ctx.fillStyle = `rgba(240, 246, 255, ${d.a})`;
           ctx.beginPath(); ctx.arc(d.x, d.y, d.l, 0, 6.283); ctx.fill();
@@ -163,10 +231,10 @@
     try { data = JSON.parse(document.querySelector('[data-barista-lines]').textContent) || {}; } catch { /* keep the line in the HTML */ }
     const vnHour = new Date(Date.now() + 7 * 3600e3).getUTCHours();
     const period = vnHour >= 8 && vnHour < 11 ? 'morning' : vnHour >= 11 && vnHour < 17 ? 'afternoon' : vnHour >= 17 && vnHour < 20 ? 'evening' : 'closed';
-    // while it snows, the barista doesn't talk about rain, umbrellas or puddles
-    const dry = list => (xmas ? list.filter(l => !/\b(rain|umbrella|puddle)/i.test(l)) : list);
+    // while it snows (or the sky is clear for fireworks), the barista doesn't talk about rain, umbrellas or puddles
+    const dry = list => (xmas || ny ? list.filter(l => !/\b(rain|umbrella|puddle)/i.test(l)) : list);
     const anytime = dry(data.anytime || []), timely = dry(data[period] || []);
-    const festive = xmas ? data.christmas || [] : [];   // Christmas lines, in season only
+    const festive = ny ? data.newyear || [] : xmas ? data.christmas || [] : [];   // seasonal lines, in season only
     const all = [...anytime, ...timely, ...festive];
     const RECENT = 'cafe.barista.recent';
     const recent = (() => { try { return JSON.parse(localStorage.getItem(RECENT)) || []; } catch { return []; } })();

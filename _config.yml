@@ -30,6 +30,13 @@ exclude:
 # dates, Vietnam time, MM-DD. The range may wrap over New Year. Preview any day with ?xmas=1 (?xmas=0 hides).
 christmas:
   from: "11-25"
+  to: "12-31"
+
+# New Year touches (fireworks over the city, confetti instead of rain, the new year hanging in the
+# window, a party hat on the barista…) between these dates, Vietnam time, MM-DD. They take over from
+# Christmas on any day both ranges cover. Preview any day with ?newyear=1 (?newyear=0 hides).
+newyear:
+  from: "01-01"
   to: "01-01"
 
 # Content-Security-Policy for every page: only scripts from this site run, so HTML pasted into a

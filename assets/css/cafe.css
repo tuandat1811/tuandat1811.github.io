@@ -501,9 +501,9 @@ body.br-noscroll { overflow: hidden; }
 }
 
 /* ---------- Christmas (html.is-xmas, set by cafe.js between the dates in _config.yml) ---------- */
-.xmas-only { display: none; }
-.is-xmas .xmas-only { display: revert; }
-.is-xmas .xmas-off { display: none; }
+.xmas-only, .ny-only, .festive-only { display: none; }
+.is-xmas .xmas-only, .is-ny .ny-only, .is-xmas .festive-only, .is-ny .festive-only { display: revert; }
+.is-xmas .xmas-off, .is-ny .ny-off { display: none; }
 
 /* fairy lights strung under the awning: three bulb colours, each twinkling on its own beat */
 .xmas-lights {
@@ -525,7 +525,7 @@ body.br-noscroll { overflow: hidden; }
 @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 /* the window: a wreath on a ribbon, frost in the corners, snow on the sill */
-.is-xmas .window { isolation: isolate; }   /* keep these layers under the barista and the counter */
+.is-xmas .window, .is-ny .window { isolation: isolate; }   /* keep these layers under the barista and the counter */
 .is-xmas .window::before {
   content: ""; position: absolute; z-index: 3; left: 50%; top: -4px; transform: translateX(-50%);
   width: clamp(64px, 10vw, 104px); aspect-ratio: 120 / 140; pointer-events: none;
@@ -578,4 +578,62 @@ body.br-noscroll { overflow: hidden; }
   .barista__photo { align-self: flex-start; }
   .is-xmas .paper::after { width: 70px; top: -22px; left: -12px; }
   .xmas-tree { font-size: 22px; }
+}
+
+/* ---------- New Year (html.is-ny, set by cafe.js between the dates in _config.yml) ---------- */
+/* the same string of lights, in champagne, silver and gold */
+.is-ny .xmas-lights i { --c: #ffe3a3; --g: rgba(255, 227, 163, .55); }
+.is-ny .xmas-lights i:nth-child(2) { --c: #f2f4ff; --g: rgba(222, 230, 255, .5); }
+.is-ny .xmas-lights i:nth-child(3) { --c: #f0b545; --g: rgba(240, 181, 69, .5); }
+
+/* fireworks over the city, and the new year hung in the window on strings, one gold card per digit */
+.window__fireworks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+.ny-year {
+  position: absolute; z-index: 3; top: 0; left: 50%; transform: translateX(-50%);
+  gap: clamp(6px, 1.2vw, 12px); pointer-events: none;
+}
+.is-ny .ny-year { display: flex; }
+.ny-year span {
+  position: relative; display: grid; place-items: center;
+  width: clamp(28px, 4.4vw, 46px); aspect-ratio: 4 / 5; margin-top: clamp(16px, 2.4vw, 26px);
+  font: 800 clamp(20px, 3.2vw, 34px) / 1 var(--display); color: #4a3006;
+  background: linear-gradient(160deg, #fff1bf, #f0c45a 45%, #c48a1c); border-radius: 4px;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .35);
+  transform-origin: 50% -20px; animation: sway 4s ease-in-out infinite;
+}
+.ny-year span::before {   /* the string */
+  content: ""; position: absolute; bottom: 100%; left: 50%; width: 1.5px; height: clamp(16px, 2.4vw, 26px); background: #d9c08a;
+}
+.ny-year span:nth-child(2) { margin-top: clamp(24px, 3.4vw, 38px); animation-delay: -1.1s; }
+.ny-year span:nth-child(3) { margin-top: clamp(12px, 1.8vw, 20px); animation-delay: -2.3s; }
+.ny-year span:nth-child(4) { margin-top: clamp(20px, 3vw, 32px); animation-delay: -.6s; }
+.ny-year span:nth-child(2)::before { height: clamp(24px, 3.4vw, 38px); }
+.ny-year span:nth-child(3)::before { height: clamp(12px, 1.8vw, 20px); }
+.ny-year span:nth-child(4)::before { height: clamp(20px, 3vw, 32px); }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+/* the barista in a party hat */
+.is-ny .barista__photo::after {
+  content: ""; position: absolute; left: 50%; top: -42%; width: 46%; aspect-ratio: 80 / 100; pointer-events: none;
+  background: url(../img/newyear/party-hat.svg) center / contain no-repeat;
+  transform: rotate(16deg); filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .4));
+}
+
+/* order tickets pinned with gold, silver and rose-gold pins */
+.is-ny .ticket::before { background: radial-gradient(circle at 35% 35%, #fff4c9, #e3b03f 60%, #8a5f10); }
+.is-ny .ticket:nth-child(3n+2)::before { background: radial-gradient(circle at 35% 35%, #ffffff, #b9bfd0 60%, #5d6378); }
+.is-ny .ticket:nth-child(3n)::before { background: radial-gradient(circle at 35% 35%, #ffe0d6, #e08a74 60%, #8a3f2e); }
+
+/* a party popper going off from the corner of every page of paper */
+.is-ny .paper::after {
+  content: ""; position: absolute; top: -30px; left: -26px; width: 100px; aspect-ratio: 100 / 80; pointer-events: none;
+  background: url(../img/newyear/popper.svg) center / contain no-repeat;
+  transform: rotate(-8deg); filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .35));
+}
+
+@media (max-width: 720px) {
+  .is-ny .paper::after { width: 72px; top: -22px; left: -12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-year span { animation: none; }
 }

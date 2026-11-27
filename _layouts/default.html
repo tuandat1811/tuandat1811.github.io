@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}"{% if site.christmas %} data-xmas-from="{{ site.christmas.from }}" data-xmas-to="{{ site.christmas.to }}"{% endif %}>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}"{% if site.christmas %} data-xmas-from="{{ site.christmas.from }}" data-xmas-to="{{ site.christmas.to }}"{% endif %}{% if site.newyear %} data-ny-from="{{ site.newyear.from }}" data-ny-to="{{ site.newyear.to }}"{% endif %}>
 <head>
 {% include head.html %}
 </head>

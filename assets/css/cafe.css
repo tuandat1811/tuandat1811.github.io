@@ -501,11 +501,14 @@ body.br-noscroll { overflow: hidden; }
 }
 
 /* ---------- Christmas (html.is-xmas, set by cafe.js between the dates in _config.yml) ---------- */
-.xmas-only, .ny-only, .tet-only, .festive-only, .fireworks-only { display: none; }
+/* every season's bits are hidden until its class is on <html>; .season-off is the everyday version */
+.xmas-only, .ny-only, .tet-only, .bday-only, .hw-only, .moon-only, .autumn-only,
+.festive-only, .fireworks-only { display: none; }
 .is-xmas .xmas-only, .is-ny .ny-only, .is-tet .tet-only,
-.is-xmas .festive-only, .is-ny .festive-only, .is-tet .festive-only,
+.is-bday .bday-only, .is-hw .hw-only, .is-moon .moon-only, .is-autumn .autumn-only,
+.has-season:not(.is-autumn) .festive-only,
 .is-ny .fireworks-only, .is-tet .fireworks-only { display: revert; }
-.is-xmas .xmas-off, .is-ny .ny-off, .is-tet .tet-off { display: none; }
+.has-season .season-off { display: none; }
 
 /* fairy lights strung under the awning: three bulb colours, each twinkling on its own beat */
 .xmas-lights {
@@ -527,7 +530,7 @@ body.br-noscroll { overflow: hidden; }
 @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 /* the window: a wreath on a ribbon, frost in the corners, snow on the sill */
-.is-xmas .window, .is-ny .window, .is-tet .window { isolation: isolate; }   /* keep these layers under the barista and the counter */
+.has-season .window { isolation: isolate; }   /* keep these layers under the barista and the counter */
 .is-xmas .window::before {
   content: ""; position: absolute; z-index: 3; left: 50%; top: -4px; transform: translateX(-50%);
   width: clamp(64px, 10vw, 104px); aspect-ratio: 120 / 140; pointer-events: none;
@@ -694,4 +697,210 @@ body.br-noscroll { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .is-tet .window::before { animation: none; }
+}
+
+/* ---------- The barista's birthday (html.is-bday, set by cafe.js on the date in _config.yml) ---------- */
+/* the string of lights in the café's own amber, neon pink and teal */
+.is-bday .xmas-lights i { --c: #f3a95b; --g: rgba(243, 169, 91, .55); }
+.is-bday .xmas-lights i:nth-child(2) { --c: #ff7aa2; --g: rgba(255, 122, 162, .5); }
+.is-bday .xmas-lights i:nth-child(3) { --c: #6fd3c8; --g: rgba(111, 211, 200, .5); }
+
+/* bunting across the top of the window, a bunch of balloons in the corner */
+.is-bday .window::before {
+  content: ""; position: absolute; z-index: 3; inset: 0 0 auto; height: clamp(30px, 4.4vw, 46px); pointer-events: none;
+  background: url(../img/birthday/bunting.svg) 0 0 / auto 100% repeat-x;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .4));
+}
+.is-bday .window::after {
+  content: ""; position: absolute; z-index: 2; right: clamp(10px, 3vw, 40px); bottom: 24%; width: clamp(60px, 9vw, 96px); aspect-ratio: 90 / 110; pointer-events: none;
+  background: url(../img/birthday/balloons.svg) center / contain no-repeat;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45));
+  transform-origin: 50% 100%; animation: balloon 5s ease-in-out infinite;
+}
+@keyframes balloon { 0%, 100% { transform: rotate(-2.5deg) translateY(0); } 50% { transform: rotate(2.5deg) translateY(-4px); } }
+
+/* a party hat on the barista, one candle on a cake by the clock */
+.is-bday .barista__photo::after {
+  content: ""; position: absolute; left: 50%; top: -42%; width: 46%; aspect-ratio: 80 / 100; pointer-events: none;
+  background: url(../img/newyear/party-hat.svg) center / contain no-repeat;
+  transform: rotate(16deg); filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .4));
+}
+.bday-cake {
+  position: relative; width: 40px; aspect-ratio: 1; margin: 0 14px 0 auto; align-self: flex-end;
+  background: url(../img/birthday/cake.svg) center / contain no-repeat;
+  filter: drop-shadow(0 0 8px rgba(255, 196, 107, .35));
+}
+.is-bday .bday-cake { display: block; }
+.bday-cake::after {   /* the candle flame */
+  content: ""; position: absolute; left: 50%; top: 25%; width: 6px; height: 10px; margin: -10px 0 0 -3px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(ellipse at 50% 75%, #fff8d6 0 25%, #ffc24b 55%, #ff7a2a 100%);
+  box-shadow: 0 0 8px 3px rgba(255, 190, 90, .55);
+  transform-origin: 50% 100%; animation: flame 1.4s ease-in-out infinite;
+}
+@keyframes flame { 0%, 100% { transform: scale(1, 1) rotate(-2deg); } 40% { transform: scale(.9, 1.12) rotate(3deg); } 70% { transform: scale(1.05, .94) rotate(-1deg); } }
+
+/* order tickets pinned in pastel */
+.is-bday .ticket::before { background: radial-gradient(circle at 35% 35%, #ffe6c7, #f3a95b 60%, #8f5a1e); }
+.is-bday .ticket:nth-child(3n+2)::before { background: radial-gradient(circle at 35% 35%, #ffd9e6, #ff7aa2 60%, #8f2f4c); }
+.is-bday .ticket:nth-child(3n)::before { background: radial-gradient(circle at 35% 35%, #d8fbf6, #6fd3c8 60%, #2a6f68); }
+
+/* balloons tied to the corner of every page of paper */
+.is-bday .paper::after {
+  content: ""; position: absolute; top: -46px; left: -22px; width: 70px; aspect-ratio: 90 / 110; pointer-events: none;
+  background: url(../img/birthday/balloons.svg) center / contain no-repeat;
+  transform: rotate(-10deg); filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .35));
+}
+
+/* ---------- Halloween (html.is-hw, set by cafe.js on the date in _config.yml) ---------- */
+/* the string of lights in pumpkin, violet and a sickly green */
+.is-hw .xmas-lights i { --c: #ff8a2a; --g: rgba(255, 138, 42, .55); }
+.is-hw .xmas-lights i:nth-child(2) { --c: #a77bff; --g: rgba(167, 123, 255, .5); }
+.is-hw .xmas-lights i:nth-child(3) { --c: #9be36a; --g: rgba(155, 227, 106, .45); }
+
+/* a colder, greener moon; lightning now and then; a cobweb in the corner; bats crossing the sky */
+.is-hw .window__sky {
+  background:
+    radial-gradient(circle at 20% 28%, #f2f6d8 0 18px, rgba(214, 236, 190, .22) 19px 44px, transparent 45px),
+    linear-gradient(#090d1e 0%, #1d1a3c 55%, #3e2a4a 100%);
+}
+.is-hw .window__sky::after {
+  content: ""; position: absolute; inset: 0; background: #dfe7ff; opacity: 0; pointer-events: none;
+  animation: lightning 11s linear infinite;
+}
+@keyframes lightning {
+  0%, 61%, 63.5%, 65%, 100% { opacity: 0; }
+  62% { opacity: .55; } 64% { opacity: .3; }
+}
+.is-hw .window::before {
+  content: ""; position: absolute; z-index: 3; top: 0; right: 0; width: clamp(80px, 13vw, 140px); aspect-ratio: 1; pointer-events: none;
+  background: url(../img/halloween/cobweb.svg) top right / contain no-repeat;
+  opacity: .9;
+}
+.hw-bats { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+.is-hw .hw-bats { display: block; }
+.hw-bats i {
+  position: absolute; left: -60px; top: 18%; width: clamp(32px, 4.6vw, 52px); aspect-ratio: 100 / 50;
+  background: url(../img/halloween/bat.svg) center / contain no-repeat;
+  animation: bat 14s linear infinite;
+}
+.hw-bats i:nth-child(2) { top: 30%; width: clamp(18px, 2.6vw, 28px); animation-duration: 19s; animation-delay: -7s; }
+.hw-bats i:nth-child(3) { top: 10%; width: clamp(14px, 2vw, 22px); animation-duration: 23s; animation-delay: -15s; }
+@keyframes bat {
+  0% { transform: translate(0, 0) scaleY(1); }
+  10% { transform: translate(10vw, -12px) scaleY(.6); }
+  20% { transform: translate(20vw, 6px) scaleY(1); }
+  30% { transform: translate(30vw, -8px) scaleY(.6); }
+  40% { transform: translate(40vw, 10px) scaleY(1); }
+  50% { transform: translate(50vw, -6px) scaleY(.6); }
+  60% { transform: translate(60vw, 8px) scaleY(1); }
+  70% { transform: translate(70vw, -10px) scaleY(.6); }
+  80% { transform: translate(80vw, 4px) scaleY(1); }
+  90% { transform: translate(90vw, -6px) scaleY(.6); }
+  100% { transform: translate(105vw, 0) scaleY(1); }
+}
+
+/* a witch's hat on the barista */
+.is-hw .barista__photo::after {
+  content: ""; position: absolute; left: 34%; top: -46%; width: 70%; aspect-ratio: 100 / 92; pointer-events: none;
+  background: url(../img/halloween/witch-hat.svg) center / contain no-repeat;
+  transform: rotate(14deg); filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .45));
+}
+
+/* order tickets pinned in orange and violet */
+.is-hw .ticket::before { background: radial-gradient(circle at 35% 35%, #ffd3a8, #ff8a2a 60%, #8a3d06); }
+.is-hw .ticket:nth-child(even)::before { background: radial-gradient(circle at 35% 35%, #e2d4ff, #8c5cf0 60%, #3d2373); }
+
+/* a cobweb in the corner of every page of paper */
+.is-hw .paper::after {
+  content: ""; position: absolute; top: -6px; left: -6px; width: 90px; aspect-ratio: 1; pointer-events: none;
+  background: url(../img/halloween/cobweb.svg) center / contain no-repeat;
+  transform: scaleX(-1); opacity: .55;
+}
+
+/* ---------- Mid-Autumn (html.is-moon, set by cafe.js on the dates in _config.yml) ---------- */
+/* the string of lights in lantern red, orange and gold */
+.is-moon .xmas-lights i { --c: #ff5a3c; --g: rgba(255, 90, 60, .55); }
+.is-moon .xmas-lights i:nth-child(2) { --c: #ffb23f; --g: rgba(255, 178, 63, .5); }
+.is-moon .xmas-lights i:nth-child(3) { --c: #ffe27a; --g: rgba(255, 226, 122, .5); }
+
+/* a big golden full moon, and two star lanterns hanging in the window */
+.is-moon .window__sky {
+  background:
+    radial-gradient(circle at 24% 34%, #fff3c4 0 clamp(30px, 4.6vw, 48px), #ffd77a calc(clamp(30px, 4.6vw, 48px) + 1px),
+      rgba(255, 215, 122, .28) calc(clamp(30px, 4.6vw, 48px) + 2px), rgba(255, 215, 122, .08) calc(clamp(30px, 4.6vw, 48px) * 2.4), transparent calc(clamp(30px, 4.6vw, 48px) * 2.4 + 1px)),
+    linear-gradient(#0e1838 0%, #283160 55%, #5e4a6a 100%);
+}
+.is-moon .window::before {
+  content: ""; position: absolute; z-index: 3; inset: 0 0 auto; height: 74%; pointer-events: none;
+  background:
+    url(../img/midautumn/star-lantern.svg) 62% 0 / auto 70% no-repeat,
+    url(../img/midautumn/star-lantern.svg) 88% 0 / auto 88% no-repeat;
+  filter: drop-shadow(0 0 14px rgba(255, 120, 60, .45));
+  transform-origin: 50% 0; animation: lantern 6s ease-in-out infinite;
+}
+
+/* a little star lantern in the barista's hand, a mooncake by the clock */
+.is-moon .barista__photo::after {
+  content: ""; position: absolute; left: -22%; top: -26%; width: 44%; aspect-ratio: 100 / 132; pointer-events: none;
+  background: url(../img/midautumn/star-lantern.svg) center / contain no-repeat;
+  transform: rotate(8deg); filter: drop-shadow(0 0 8px rgba(255, 120, 60, .5));
+}
+
+/* order tickets pinned in red and gold */
+.is-moon .ticket::before { background: radial-gradient(circle at 35% 35%, #ffb0a6, #e0452c 60%, #7d1a0a); }
+.is-moon .ticket:nth-child(even)::before { background: radial-gradient(circle at 35% 35%, #fff4c9, #e3b03f 60%, #8a5f10); }
+
+/* a star lantern hanging off the corner of every page of paper */
+.is-moon .paper::after {
+  content: ""; position: absolute; top: -40px; left: -18px; width: 58px; aspect-ratio: 100 / 132; pointer-events: none;
+  background: url(../img/midautumn/star-lantern.svg) center / contain no-repeat;
+  transform: rotate(-10deg); filter: drop-shadow(0 0 10px rgba(255, 120, 60, .4));
+}
+
+/* ---------- Autumn in Hanoi (html.is-autumn, set by cafe.js between the dates in _config.yml) ---------- */
+/* a warmer dusk, and a branch of milk flowers (hoa sữa) leaning into the window */
+.is-autumn .window__sky {
+  background:
+    radial-gradient(circle at 20% 28%, #fff1cf 0 18px, rgba(255, 228, 176, .25) 19px 40px, transparent 41px),
+    linear-gradient(#141a34 0%, #3a2c4e 55%, #7a4d4a 100%);
+}
+.is-autumn .window::after {
+  content: ""; position: absolute; z-index: 2; left: -8px; bottom: 0; width: clamp(150px, 24vw, 260px); aspect-ratio: 140 / 100; pointer-events: none;
+  background: url(../img/autumn/hoa-sua.svg) center / contain no-repeat;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .5));
+}
+
+/* a yellow leaf caught on the barista's photo */
+.is-autumn .barista__photo::after {
+  content: ""; position: absolute; left: -14%; top: -18%; width: 34%; aspect-ratio: 60 / 92; pointer-events: none;
+  background: url(../img/autumn/leaf.svg) center / contain no-repeat;
+  transform: rotate(-32deg); filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .4));
+}
+
+/* order tickets pinned in rust and amber */
+.is-autumn .ticket::before { background: radial-gradient(circle at 35% 35%, #ffd0a8, #c8622a 60%, #6e2c0c); }
+.is-autumn .ticket:nth-child(even)::before { background: radial-gradient(circle at 35% 35%, #fff0b8, #e6b23a 60%, #85600f); }
+
+/* a fallen leaf on the corner of every page of paper */
+.is-autumn .paper::after {
+  content: ""; position: absolute; top: -26px; left: -14px; width: 44px; aspect-ratio: 60 / 92; pointer-events: none;
+  background: url(../img/autumn/leaf.svg) center / contain no-repeat;
+  transform: rotate(-38deg); filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .35));
+}
+
+@media (max-width: 720px) {
+  .is-bday .paper::after { width: 52px; top: -34px; left: -10px; }
+  .bday-cake { width: 34px; }
+  .is-hw .paper::after { width: 64px; }
+  .is-moon .paper::after { width: 44px; top: -30px; left: -10px; }
+  .is-moon .window::before { height: 58%; background-position: 66% 0, 94% 0; }
+  .is-autumn .paper::after { width: 34px; top: -20px; left: -8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-bday .window::after, .bday-cake::after, .is-moon .window::before { animation: none; }
+  .is-hw .window__sky::after { animation: none; opacity: 0; }
+  .hw-bats i { animation: none; left: auto; right: 22%; }
+  .hw-bats i:nth-child(2) { right: 34%; }
+  .hw-bats i:nth-child(3) { right: 12%; }
 }

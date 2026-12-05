@@ -2,35 +2,40 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Seasons: Christmas between christmas.from/to and New Year between newyear.from/to in _config.yml
-     (MM-DD, Vietnam time; a range may wrap over New Year). New Year wins on a day both cover.
-     ?xmas=1 / ?xmas=0 and ?newyear=1 / ?newyear=0 force one on / off to preview. */
+  /* Seasons, from the dates in _config.yml (Vietnam time). Yearly ones are MM-DD ranges (a range may
+     wrap over New Year); lunar ones (Tết, Mid-Autumn) are lists of YYYY-MM-DD ranges, one per year.
+     At most one season at a time: on a day two cover, the first in SEASONS wins.
+     ?<param>=1 previews one on any day (it wins); ?<param>=0 turns it off. */
   const html = document.documentElement;
   const params = new URLSearchParams(location.search);
   const vnNow = new Date(Date.now() + 7 * 3600e3);
-  const season = (param, from = '', to = '') => {
-    const force = params.get(param);
-    if (force === '1' || force === '0') return force === '1';
-    if (!/^\d\d-\d\d$/.test(from) || !/^\d\d-\d\d$/.test(to)) return false;
-    const today = `${String(vnNow.getUTCMonth() + 1).padStart(2, '0')}-${String(vnNow.getUTCDate()).padStart(2, '0')}`;
-    return from <= to ? today >= from && today <= to : today >= from || today <= to;
-  };
-  // Tết: full YYYY-MM-DD ranges, since the lunar holiday moves every year
-  const tetDays = (() => {
-    const force = params.get('tet');
-    if (force === '1' || force === '0') return force === '1';
+  const mmdd = `${String(vnNow.getUTCMonth() + 1).padStart(2, '0')}-${String(vnNow.getUTCDate()).padStart(2, '0')}`;
+  const yearly = (from = '', to = '') => /^\d\d-\d\d$/.test(from) && /^\d\d-\d\d$/.test(to) &&
+    (from <= to ? mmdd >= from && mmdd <= to : mmdd >= from || mmdd <= to);
+  const lunar = json => {
     let ranges = [];
-    try { ranges = JSON.parse(html.dataset.tet || '[]'); } catch { /* no Tết dates */ }
+    try { ranges = JSON.parse(json || '[]'); } catch { /* no dates */ }
     const today = vnNow.toISOString().slice(0, 10);
     return Array.isArray(ranges) && ranges.some(r => r && today >= String(r.from) && today <= String(r.to));
-  })();
-  const forced = ['tet', 'newyear', 'xmas'].find(p => params.get(p) === '1');   // previewing one: it wins
-  const tet = forced ? forced === 'tet' : tetDays;
-  const ny = forced ? forced === 'newyear' : !tet && season('newyear', html.dataset.nyFrom, html.dataset.nyTo);
-  const xmas = forced ? forced === 'xmas' : !tet && !ny && season('xmas', html.dataset.xmasFrom, html.dataset.xmasTo);
-  html.classList.toggle('is-tet', tet);
-  html.classList.toggle('is-ny', ny);
-  html.classList.toggle('is-xmas', xmas);
+  };
+  const ds = html.dataset;
+  const SEASONS = [   // [preview param, class on <html>, in season today?]
+    ['tet', 'is-tet', () => lunar(ds.tet)],
+    ['newyear', 'is-ny', () => yearly(ds.nyFrom, ds.nyTo)],
+    ['birthday', 'is-bday', () => yearly(ds.bdayFrom, ds.bdayTo)],
+    ['halloween', 'is-hw', () => yearly(ds.hwFrom, ds.hwTo)],
+    ['midautumn', 'is-moon', () => lunar(ds.midautumn)],
+    ['xmas', 'is-xmas', () => yearly(ds.xmasFrom, ds.xmasTo)],
+    ['autumn', 'is-autumn', () => yearly(ds.autumnFrom, ds.autumnTo)],
+  ];
+  const forced = SEASONS.find(([p]) => params.get(p) === '1');
+  const current = forced || SEASONS.find(([p, , on]) => params.get(p) !== '0' && on());
+  for (const [, cls] of SEASONS) html.classList.toggle(cls, !!current && current[1] === cls);
+  html.classList.toggle('has-season', !!current);
+  const is = p => !!current && current[0] === p;
+  const tet = is('tet'), ny = is('newyear'), hw = is('halloween'),
+    moon = is('midautumn'), xmas = is('xmas'), autumn = is('autumn');
+  const dryWeather = tet || ny || xmas || moon || autumn;   // no rain falling today
 
   /* The new year, hung in the window one card per digit (previewed late in the year: next year's). */
   const yearSign = document.querySelector('[data-ny-year]');
@@ -91,8 +96,9 @@
     resize(); requestAnimationFrame(tick);
   }
 
-  /* Rain on the window. At Christmas it snows instead; on New Year's Day the sky is clear and
-     confetti drifts down instead (never two at once). */
+  /* Rain on the window, unless the season brings other weather (never two at once): snow at
+     Christmas, confetti on New Year's Day, blossoms at Tết, fireflies under the Mid-Autumn moon,
+     yellow leaves in autumn. Halloween's rain is heavier. */
   const canvas = document.querySelector('[data-rain]');
   if (canvas && !reduce) {
     const ctx = canvas.getContext('2d');
@@ -102,9 +108,15 @@
       w = innerWidth; h = innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round((w * h) / (tet ? 30000 : ny ? 26000 : xmas ? 7000 : 9000));
+      const n = Math.round((w * h) / (tet ? 30000 : ny ? 26000 : xmas ? 7000 : moon ? 38000 : autumn ? 24000 : hw ? 5500 : 9000));
       const CONFETTI = ['#ffd27a', '#ff7a8a', '#8fe3ff', '#b9ff9c', '#f4f1ea', '#d7a6ff'];
+      const LEAVES = ['#f2c94c', '#e9a23b', '#d9772b', '#c4552a', '#b8862f'];
       drops = Array.from({ length: n }, () => {
+        if (moon) return { firefly: true, x: Math.random() * w, y: h * (.25 + Math.random() * .75), l: 1.4 + Math.random() * 1.2,
+          p: Math.random() * 6.3, q: Math.random() * 6.3, s: .25 + Math.random() * .35 };
+        if (autumn) return { leaf: true, x: Math.random() * w, y: Math.random() * h, l: 5 + Math.random() * 4, v: .45 + Math.random() * .7,
+          c: LEAVES[Math.floor(Math.random() * LEAVES.length)], p: Math.random() * 6.3, r: Math.random() * 6.3, s: .6 + Math.random() * .8 };
+        if (hw) return { x: Math.random() * w, y: Math.random() * h, l: 12 + Math.random() * 16, v: 9 + Math.random() * 8, a: .22 + Math.random() * .38 };
         if (tet) return { petal: true, x: Math.random() * w, y: Math.random() * h, l: 3.5 + Math.random() * 3, v: .35 + Math.random() * .6,
           c: Math.random() < .78 ? '#ffd23f' : '#ffb3c4', p: Math.random() * 6.3, s: .5 + Math.random() * .7, a: .55 + Math.random() * .4 };
         if (ny) return { confetti: true, x: Math.random() * w, y: Math.random() * h, l: 3 + Math.random() * 4, v: .5 + Math.random() * .9,
@@ -119,6 +131,31 @@
       ctx.clearRect(0, 0, w, h);
       ctx.lineWidth = 1.2;
       for (const d of drops) {
+        if (d.firefly) {   // wanders slowly, its glow swelling and fading
+          d.p += .012; d.q += .009 + d.s * .01;
+          d.x += Math.cos(d.p * 1.3) * d.s; d.y += Math.sin(d.p) * d.s * .6 - .05;
+          const glow = .25 + .75 * Math.max(0, Math.sin(d.q * 2.2));
+          ctx.globalAlpha = glow * .35; ctx.fillStyle = '#ffe27a';
+          ctx.beginPath(); ctx.arc(d.x, d.y, d.l * 3.2, 0, 6.283); ctx.fill();
+          ctx.globalAlpha = glow; ctx.fillStyle = '#fff6c2';
+          ctx.beginPath(); ctx.arc(d.x, d.y, d.l, 0, 6.283); ctx.fill();
+          ctx.globalAlpha = 1;
+          if (d.x < -10) d.x = w + 10; if (d.x > w + 10) d.x = -10;
+          if (d.y < h * .15) d.y = h; if (d.y > h + 10) d.y = h * .3;
+          continue;
+        }
+        if (d.leaf) {   // a yellow leaf: see-saws side to side and turns as it falls
+          d.p += .018; d.r += .025 * d.s; d.y += d.v; d.x += Math.sin(d.p) * d.s - .2;
+          ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(Math.sin(d.p) * .9 + d.r * .3); ctx.scale(Math.cos(d.r) * .5 + .7, 1);
+          ctx.fillStyle = d.c;
+          ctx.beginPath(); ctx.moveTo(0, -d.l); ctx.quadraticCurveTo(d.l * .65, 0, 0, d.l); ctx.quadraticCurveTo(-d.l * .65, 0, 0, -d.l); ctx.fill();
+          ctx.strokeStyle = 'rgba(110, 60, 20, .55)'; ctx.lineWidth = .8;
+          ctx.beginPath(); ctx.moveTo(0, -d.l); ctx.lineTo(0, d.l * 1.25); ctx.stroke();
+          ctx.restore();
+          if (d.y > h + 12) { d.y = -12; d.x = Math.random() * (w + 80); }
+          if (d.x < -12) d.x = w + 12;
+          continue;
+        }
         if (d.petal) {   // a hoa mai (now and then hoa đào) blossom: five petals, turning slowly as it drifts
           d.p += .02; d.y += d.v; d.x += Math.sin(d.p) * d.s - .15;
           ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.p); ctx.globalAlpha = d.a; ctx.fillStyle = d.c;
@@ -166,7 +203,7 @@
     if (sign) {
       const hr = new Date(now.getTime() + 7 * 3600e3).getUTCHours();   // hour in GMT+7, whatever the visitor's zone
       const open = hr >= 8 && hr < 20;
-      sign.textContent = open ? 'OPEN' : 'CLOSED';
+      sign.textContent = open ? 'OPEN' : hw ? 'BOO' : 'CLOSED';   // Halloween night: the sign has a sense of humour
       sign.classList.toggle('is-closed', !open);
       sign.title = open ? 'Open 8:00–20:00 (GMT+7). Come on in.' : 'Closed — opens 8:00 (GMT+7). The door is never locked for readers, though.';
     }
@@ -257,10 +294,11 @@
     try { data = JSON.parse(document.querySelector('[data-barista-lines]').textContent) || {}; } catch { /* keep the line in the HTML */ }
     const vnHour = new Date(Date.now() + 7 * 3600e3).getUTCHours();
     const period = vnHour >= 8 && vnHour < 11 ? 'morning' : vnHour >= 11 && vnHour < 17 ? 'afternoon' : vnHour >= 17 && vnHour < 20 ? 'evening' : 'closed';
-    // while it snows (or the sky is clear for fireworks), the barista doesn't talk about rain, umbrellas or puddles
-    const dry = list => (xmas || ny || tet ? list.filter(l => !/\b(rain|umbrella|puddle)/i.test(l)) : list);
+    // when no rain is falling (snow, blossoms, leaves, a clear sky), the barista doesn't talk about rain, umbrellas or puddles
+    const dry = list => (dryWeather ? list.filter(l => !/\b(rain|umbrella|puddle)/i.test(l)) : list);
     const anytime = dry(data.anytime || []), timely = dry(data[period] || []);
-    const festive = tet ? data.tet || [] : ny ? data.newyear || [] : xmas ? data.christmas || [] : [];   // seasonal lines, in season only
+    // seasonal lines, in season only (the group in _data/barista.yml is named after the preview param)
+    const festive = current ? data[current[0] === 'xmas' ? 'christmas' : current[0]] || [] : [];
     const all = [...anytime, ...timely, ...festive];
     const RECENT = 'cafe.barista.recent';
     const recent = (() => { try { return JSON.parse(localStorage.getItem(RECENT)) || []; } catch { return []; } })();

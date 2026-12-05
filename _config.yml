@@ -47,6 +47,34 @@ tet:
   - from: "2027-02-04"   # 28 tháng Chạp Bính Ngọ → mùng 5 Đinh Mùi (Thông báo 11483/TB-BNV)
     to: "2027-02-10"
 
+# The barista's birthday: one candle on a cake by the clock, bunting in the window, a party hat.
+# Preview any day with ?birthday=1.
+birthday:
+  from: "11-18"
+  to: "11-18"
+
+# Halloween: heavier rain with lightning, bats across the moon, a cobweb, a pumpkin, a BOO sign
+# after hours. Preview any day with ?halloween=1.
+halloween:
+  from: "10-31"
+  to: "10-31"
+
+# Mid-Autumn (Trung Thu): a big golden moon, star lanterns, fireflies instead of rain, mooncakes.
+# It follows the lunar calendar, so add each year's dates (YYYY-MM-DD), ending on the full moon
+# (rằm tháng Tám). Preview any day with ?midautumn=1.
+midautumn:
+  - from: "2027-09-11"   # rằm tháng Tám Đinh Mùi is 15 Sep 2027
+    to: "2027-09-15"
+
+# Autumn in Hanoi: yellow leaves falling instead of rain, milk flowers (hoa sữa) in the window.
+# A quiet season rather than a holiday. Preview any day with ?autumn=1.
+autumn:
+  from: "10-01"
+  to: "11-24"
+
+# On a day two of these cover, the first one in this order wins:
+# Tết › New Year › birthday › Halloween › Mid-Autumn › Christmas › autumn.
+
 # Content-Security-Policy for every page: only scripts from this site run, so HTML pasted into a
 # story can't execute anything. The back room sets a stricter one in its own front matter.
 csp: "script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"

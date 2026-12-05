@@ -107,6 +107,64 @@ tet:
   - "Peach blossoms or apricot blossoms? North or south? Don't start that argument in here, I've heard it all week."
   - "Day one for your father's side, day two for your mother's, day three for your teachers. Day four's for a good story."
 
+# Only on the barista's birthday (see _config.yml) — and then often. It rains as usual.
+birthday:
+  - "Funny timing — it's my birthday today. No, no presents. Reading something here is present enough."
+  - "There's one candle on the cake by the clock. One. I stopped counting the rest a while ago."
+  - "Cake with your coffee tonight, on the house. Birthday rules: the barista shares."
+  - "Another year behind the counter. Still the best seat in the house, if you ask me."
+  - "Someone hung bunting in the window this morning. I'm pretending I don't know who."
+  - "Make a wish for me? I already used mine on a quiet evening and a good story. Looks like it came true."
+  - "Twenty-something cups brewed today and the only one I remember is the one I'm about to make you."
+  - "Birthdays are just New Year's for one person. I'll take the fireworks in the form of you showing up."
+  - "If you hum the birthday song I'll pretend I didn't hear. Then I'll hum along. Quietly."
+  - "Every year I write one story on my birthday. This year's is still brewing. Ask me again later."
+  - "The party hat was not my idea. It stays on, though. Rules are rules."
+
+# Only on Halloween (see _config.yml) — and then often. The rain comes down harder, with thunder.
+halloween:
+  - "Happy Halloween. Don't mind the bats — they come in out of the rain, same as you."
+  - "The sign says BOO after closing tonight. Somebody thought that was funny. Somebody was me."
+  - "Pumpkin spice latte, just for tonight. I know, I know. Try it before you judge."
+  - "That was thunder. Probably. The lights only flicker when it's thunder. Probably."
+  - "Ghost stories are on the house tonight. Real ones cost extra — you'll have to tell me one."
+  - "There's a cobweb in the window I've decided not to clean. It's seasonal décor now."
+  - "If you hear footsteps upstairs — there is no upstairs. Enjoy your coffee."
+  - "Storm's in a mood tonight. Perfect weather for the kind of story you read with the lights on."
+  - "No costume? That's fine. Neither do I. The barista look is scary enough at 2 a.m."
+  - "Someone left a little pumpkin on the counter. Nobody saw them come in. Nice pumpkin, though."
+  - "The rain sounds like knocking tonight. Don't answer it. Just keep reading."
+
+# Only on the Mid-Autumn dates in _config.yml — and then often. The sky clears for the moon and
+# fireflies drift past instead of rain, so lines above about rain, umbrellas or puddles are skipped.
+midautumn:
+  - "Happy Mid-Autumn. Look up — the moon's doing all the work tonight. I just make the tea."
+  - "Jasmine tea and a mooncake. The salted egg ones — trust me on this, even if you think you don't like them."
+  - "The kids took the star lanterns down the street an hour ago. You can still hear them singing."
+  - "No rain tonight. First clear sky in weeks. Feels like the city's holding its breath for the moon."
+  - "Mid-Autumn's really a children's festival. So tonight you're allowed to be one. Lantern's by the door."
+  - "My grandmother used to say the moon is brightest when you're with people you missed. Sit, stay a while."
+  - "There's a firefly near the window. It keeps checking if we're still open. We are."
+  - "Cut the mooncake in four, share it out. That's the whole tradition. That and the staring at the moon."
+  - "Somebody up there's sitting under a banyan tree, they say. Lonely job. Good view, though."
+  - "Lion dance went past earlier. The drums shook the cups on the shelf. Best alarm clock in the world."
+  - "Full moon, a warm cup and a short story. If there's a better way to spend tonight, I haven't heard of it."
+
+# Only between the autumn dates in _config.yml, Hanoi's best weeks — and only when no holiday
+# takes over. Leaves fall instead of rain, so lines above about rain, umbrellas or puddles are skipped.
+autumn:
+  - "Smell that? Milk flowers. The whole street's full of them this time of year. You either love it or you sneeze."
+  - "Autumn in Hanoi. Dry air, gold light, leaves on every table outside. Best few weeks of the year."
+  - "Green rice coffee is on the board — cốm folded into the foam. It only makes sense in autumn."
+  - "No rain for days. I almost miss it. Almost. The leaves make a nice sound instead."
+  - "Someone always walks in with a leaf stuck to their shoulder. Tonight it's you. Keep it, it suits you."
+  - "The cốm sellers came by this morning, wrapped in lotus leaves. I bought too much, as usual. Help me out."
+  - "There's a kind of quiet in autumn here. Good for reading, good for remembering things."
+  - "Open the window a crack — the air's cool enough now. Hanoi in autumn doesn't need air conditioning."
+  - "Every year I promise to write about autumn. Every year it's over before I finish the first line."
+  - "Sit by the window. The leaves are doing a slow show out there, no ticket needed."
+  - "A warm cup, a cool evening, milk flowers on the wind. Some nights the café runs itself."
+
 closed:
   - "We're technically closed… but the lights were still on, and so are you. Come in."
   - "Couldn't sleep either? Grab a seat. I'll put the kettle back on."

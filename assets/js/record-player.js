@@ -43,6 +43,13 @@
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
   const save = v => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch { /* private mode */ } };
 
+  /* what the music goes well with tonight: the season's weather (see the seasons in cafe.js) */
+  const WEATHER = {
+    'is-tet': 'smell of incense and sticky rice cakes', 'is-ny': 'fireworks', 'is-bday': 'birthday cake',
+    'is-hw': 'thunder', 'is-moon': 'moonlight', 'is-xmas': 'snow', 'is-autumn': 'falling leaves',
+  };
+  const weather = () => WEATHER[Object.keys(WEATHER).find(c => document.documentElement.classList.contains(c))] || 'rain';
+
   /* ---------- UI state ---------- */
   const say = (text, error) => { ui.msg.textContent = text || ''; ui.msg.classList.toggle('is-error', !!error); };
   function paint() {
@@ -55,7 +62,7 @@
     if (frame) {
       ui.now.append(playing ? 'Now spinning: ' : 'Paused on ');
       const b = document.createElement('b'); b.textContent = title || 'your request'; ui.now.append(b);
-      ui.now.append(playing ? `. Good pick — this one sounds better with the ${document.documentElement.classList.contains('is-tet') ? 'smell of incense and sticky rice cakes' : document.documentElement.classList.contains('is-ny') ? 'fireworks' : document.documentElement.classList.contains('is-xmas') ? 'snow' : 'rain'}.` : '. Say the word and I’ll drop the needle again.');
+      ui.now.append(playing ? `. Good pick — this one sounds better with the ${weather()}.` : '. Say the word and I’ll drop the needle again.');
     } else {
       const last = load();
       if (last && last.url) {

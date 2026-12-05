@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}"{% if site.christmas %} data-xmas-from="{{ site.christmas.from }}" data-xmas-to="{{ site.christmas.to }}"{% endif %}{% if site.newyear %} data-ny-from="{{ site.newyear.from }}" data-ny-to="{{ site.newyear.to }}"{% endif %}{% if site.tet %} data-tet="{{ site.tet | jsonify | escape }}"{% endif %}>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}"{% if site.christmas %} data-xmas-from="{{ site.christmas.from }}" data-xmas-to="{{ site.christmas.to }}"{% endif %}{% if site.newyear %} data-ny-from="{{ site.newyear.from }}" data-ny-to="{{ site.newyear.to }}"{% endif %}{% if site.tet %} data-tet="{{ site.tet | jsonify | escape }}"{% endif %}{% if site.birthday %} data-bday-from="{{ site.birthday.from }}" data-bday-to="{{ site.birthday.to }}"{% endif %}{% if site.halloween %} data-hw-from="{{ site.halloween.from }}" data-hw-to="{{ site.halloween.to }}"{% endif %}{% if site.midautumn %} data-midautumn="{{ site.midautumn | jsonify | escape }}"{% endif %}{% if site.autumn %} data-autumn-from="{{ site.autumn.from }}" data-autumn-to="{{ site.autumn.to }}"{% endif %}>
 <head>
 {% include head.html %}
 </head>
